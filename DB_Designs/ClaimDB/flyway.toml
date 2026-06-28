@@ -1,0 +1,22 @@
+[flyway]
+locations = ["filesystem:migrations"]
+
+defaultSchema = "public"
+
+validateMigrationNaming = true
+
+environment = "development"
+
+cleanDisabled = true
+
+[environments.development]
+url = "jdbc:postgresql://localhost:5432/claims_table"
+user = "postgres"
+password = "postgres"
+schemas = ["public"]
+
+[environments.production]
+url = "jdbc:postgresql://prod-db-server:5432/prod_db"
+user = "${env.DB_USER}"
+password = "${env.DB_PASSWORD}"
+schemas = ["public"]
